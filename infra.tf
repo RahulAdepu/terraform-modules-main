@@ -1,6 +1,7 @@
 module "dev_vpc_1" {
-source  = "app.terraform.io/rahuladepu_devsecops/network/modules"
-  version = "1.0.0"  vpc_cidr           = "10.90.0.0/16"
+  source  = "app.terraform.io/rahuladepu_devsecops/network/modules"
+  version = "1.0.0"  
+  vpc_cidr           = "10.90.0.0/16"
   vpc_name           = "dev_vpc_1"
   environment        = "Development"
   public_cidr_block  = ["10.90.1.0/24", "10.90.2.0/24", "10.90.3.0/24"]
@@ -11,6 +12,7 @@ source  = "app.terraform.io/rahuladepu_devsecops/network/modules"
 
 module "dev_natgw_1" {
  source  = "app.terraform.io/rahuladepu_devsecops/nat/modules"
-  version = "1.0.0"  public_subnet_id = module.dev_vpc_1.public_subnets_id_1
+  version = "1.0.0"  
+  public_subnet_id = module.dev_vpc_1.public_subnets_id_1
   vpc_name         = module.dev_vpc_1.vpc_name
 }

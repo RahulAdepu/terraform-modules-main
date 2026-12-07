@@ -20,7 +20,8 @@ module "dev_compute_1" {
 
 module "dev_elb_1" {
   source  = "app.terraform.io/rahuladepu_devsecops/elb/modules"
-  version = "1.0.0"  environment     = module.dev_vpc_1.environment
+  version = "1.0.0"  
+  environment     = module.dev_vpc_1.environment
   nlbname         = "dev-nlb"
   subnets         = module.dev_vpc_1.public_subnets_id
   tgname          = "dev-nlb-tg"
@@ -30,7 +31,8 @@ module "dev_elb_1" {
 
 module "dev_elb_1_public" {
  source  = "app.terraform.io/rahuladepu_devsecops/elb/modules"
-  version = "1.0.0"  environment     = module.dev_vpc_1.environment
+  version = "1.0.0"  
+  environment     = module.dev_vpc_1.environment
   nlbname         = "dev-nlb-public"
   subnets         = module.dev_vpc_1.public_subnets_id
   tgname          = "dev-nlb-tg-public"
@@ -40,7 +42,8 @@ module "dev_elb_1_public" {
 
 module "dev_iam_1" {
  source  = "app.terraform.io/rahuladepu_devsecops/iam/modules"
-  version = "1.0.0"  environment         = module.dev_vpc_1.environment
+  version = "1.0.0"  
+  environment         = module.dev_vpc_1.environment
   rolename            = "SaiTMRole"
   instanceprofilename = "SaiTMinstprofile"
 }
